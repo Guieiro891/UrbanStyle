@@ -17,6 +17,8 @@ builder.Services.AddScoped<ICategoriaRepository, CategoriaRepositorio>();
 builder.Services.AddScoped<ICategoriaService, CategoriaService>();
 builder.Services.AddScoped<IProdutoRepository, ProdutoRepository>();
 builder.Services.AddScoped<IProdutoService, ProdutoService>();
+builder.Services.AddScoped<IVariacaoProdutoRepository, VariacaoProdutoRepository>();
+builder.Services.AddScoped<IVariacaoProdutoService, VariacaoProdutoService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
