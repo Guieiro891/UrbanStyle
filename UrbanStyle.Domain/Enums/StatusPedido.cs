@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace UrbanStyle.Domain;
+namespace UrbanStyle.Domain.Enums;
 
 public enum StatusPedido
 {

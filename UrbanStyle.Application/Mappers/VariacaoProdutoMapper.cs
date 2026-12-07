@@ -5,9 +5,9 @@ using UrbanStyle.Domain;
 
 namespace UrbanStyle.Application.Mappers;
 
-public class VariacaoProdutoMapper
+public static class VariacaoProdutoMapper
 {
-    public static VariacaoProdutoDto ToDto(VariacaoProduto variacao)
+    public static VariacaoProdutoDto ToDto(this VariacaoProduto variacao)
     {
         return new VariacaoProdutoDto
         (
@@ -17,7 +17,7 @@ public class VariacaoProdutoMapper
         );
     }
 
-    public static VariacaoProduto ToEntity(CriarVariacaoProdutoDto dto)
+    public static VariacaoProduto ToEntity( this CriarVariacaoProdutoDto dto)
     {
         return new VariacaoProduto
         {

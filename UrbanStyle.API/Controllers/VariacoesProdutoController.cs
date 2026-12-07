@@ -1,4 +1,5 @@
-﻿
+﻿using UrbanStyle.Application.DTOs.VariacoesProduto;
+using UrbanStyle.Application.Mappers;
 using Microsoft.AspNetCore.Mvc;
 using UrbanStyle.Application.Interfaces;
 using UrbanStyle.Domain;
@@ -24,7 +25,8 @@ public class VariacoesProdutoController : ControllerBase
     public async Task<IActionResult> Listar()
     {
         var variacoes = await _service.Listar();
-        return Ok(variacoes);
+        var variacoesDto = variacoes.Select(v => v.ToDto()).ToList();
+        return Ok(variacoesDto);
     }
 
     [HttpGet("{id}")]
@@ -32,26 +34,26 @@ public class VariacoesProdutoController : ControllerBase
     {
         var busca = await _service.Buscar(id);
         if (busca == null)
-            return Ok();
-        return Ok(busca);
+            return NotFound();
+        return Ok(busca.ToDto());
     }
 
     [HttpPost]
-    public async Task<ActionResult<VariacaoProduto>> Criar([FromBody]VariacaoProduto variacao)
+    public async Task<IActionResult> Criar([FromBody]CriarVariacaoProdutoDto dto)
     {
+        var variacao = dto.ToEntity();
         var novo = await _service.Criar(variacao);
-        return CreatedAtAction(nameof(Buscar), new { id = novo.Id }, novo);
+        return CreatedAtAction(nameof(Buscar), new { id = novo.Id }, novo.ToDto());
     }
 
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Atualizar(int id, [FromBody] VariacaoProduto variacao)
+    public async Task<IActionResult> Atualizar(int id, [FromBody] CriarVariacaoProdutoDto dto)
     {
-       
-        if (id != variacao.Id)
-            return BadRequest("Id da rota não corresponde ao Id do corpo.");
+        var variacao = dto.ToEntity();
+        variacao.Id = id; 
         await _service.Atualizar(variacao);
-        return Ok(variacao);
+        return Ok(variacao.ToDto());
     }
 
     [HttpDelete("{id}")]

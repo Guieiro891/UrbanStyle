@@ -1,4 +1,5 @@
 ﻿using System;
+using UrbanStyle.Domain.Enums;
 
 namespace UrbanStyle.Domain;
 
@@ -13,4 +14,5 @@ public class Pedido
     public StatusPagamento StatusPagamento { get; set; }
     public StatusPedido StatusPedido { get; set; }
     public Cliente? Cliente { get; set; }
+    public List<ItemPedido> Itens { get; set; } = new();
 }

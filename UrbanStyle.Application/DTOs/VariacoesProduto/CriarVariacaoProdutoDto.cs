@@ -2,7 +2,7 @@
 
 namespace UrbanStyle.Application.DTOs.VariacoesProduto;
 
-public class CriarVariacaoProdutoDto
+public class CriarVariacaoProdutoDto      
 {
     [Range(1, int.MaxValue ,ErrorMessage =" O id não pode ser menor do que zero.")]
     public int ProdutoId { get; set; }
