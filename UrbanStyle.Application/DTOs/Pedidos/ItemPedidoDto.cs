@@ -1,0 +1,1 @@
+﻿public record ItemPedidoDto(int Id, int VariacaoProdutoId, int Quantidade, decimal PrecoPago);

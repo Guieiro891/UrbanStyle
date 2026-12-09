@@ -37,6 +37,9 @@ public class PedidoService : IPedidoService
                 throw new Exception("Estoque insuficiente para o produto.");
 
             produtoEstoque.Estoque -= item.Quantidade;
+            item.PrecoPago = produtoEstoque.Produto.Preco;
+            pedido.ValorTotal += item.PrecoPago * item.Quantidade;
+            
             await _variacao.Atualizar(produtoEstoque);
         }
         var novoPedido = await _pedidoRepository.Criar(pedido);

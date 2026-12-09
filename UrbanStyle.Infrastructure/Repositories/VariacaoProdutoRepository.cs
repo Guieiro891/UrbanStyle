@@ -20,7 +20,9 @@ public class VariacaoProdutoRepository : IVariacaoProdutoRepository
 
     public async Task<VariacaoProduto?> Buscar(int id)
     {
-        return await _context.VariacoesProdutos.FirstOrDefaultAsync(v => v.Id == id);
+        return await _context.VariacoesProdutos
+            .Include(v => v.Produto)
+            .FirstOrDefaultAsync(v => v.Id == id);
     }
 
     public async Task<VariacaoProduto> Criar(VariacaoProduto variacao)
