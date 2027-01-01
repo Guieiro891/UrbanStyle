@@ -1,7 +1,7 @@
 ﻿using UrbanStyle.Application.DTOs.Categorias;
 using UrbanStyle.Application.Mappers;
 using UrbanStyle.Application.Interfaces;
-using UrbanStyle.Domain;
+
 
 namespace UrbanStyle.Application.Services;
 

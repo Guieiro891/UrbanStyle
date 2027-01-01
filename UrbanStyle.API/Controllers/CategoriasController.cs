@@ -36,7 +36,7 @@ public class CategoriasController : ControllerBase
     public async Task<ActionResult<CategoriaDto>> Criar([FromBody] CriarCategoriaDto dto)
     {
         var categoriaCriada = await _service.Criar(dto);
-        return CreatedAtAction(nameof(Listar), new { id = categoriaCriada.Id }, categoriaCriada);
+        return CreatedAtAction(nameof(Buscar), new { id = categoriaCriada.Id }, categoriaCriada);
     }
 
     [HttpPut("{id}")]

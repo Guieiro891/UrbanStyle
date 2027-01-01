@@ -4,6 +4,7 @@ using UrbanStyle.Application.Services;
 using UrbanStyle.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using UrbanStyle.Infrastructure.Data;
+using UrbanStyle.Infrastructure.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,8 @@ builder.Services.AddScoped<IVariacaoProdutoService, VariacaoProdutoService>();
 builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
 builder.Services.AddScoped<IPedidoService, PedidoService>();
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+builder.Services.AddScoped<IClienteService, ClienteService>();
+builder.Services.AddScoped<IGeradorDeHash, GeradorDeHashBCrypt>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();

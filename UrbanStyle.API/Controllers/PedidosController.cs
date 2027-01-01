@@ -9,10 +9,10 @@ namespace UrbanStyle.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 
-public class PedidoController : ControllerBase
+public class PedidosController : ControllerBase
 {
     private readonly IPedidoService _pedido;
-    public PedidoController(IPedidoService pedido)
+    public PedidosController(IPedidoService pedido)
     {
         _pedido = pedido;
     }

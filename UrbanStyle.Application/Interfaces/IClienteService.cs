@@ -1,13 +1,12 @@
-﻿
-using UrbanStyle.Domain;
+﻿using UrbanStyle.Application.DTOs.Clientes;
 
 namespace UrbanStyle.Application.Interfaces;
 
 public interface IClienteService
 {
-    Task<List<Cliente>> Listar();
-    Task<Cliente?> Buscar(int id);
-    Task<Cliente> Criar(Cliente cliente);
-    Task Atualizar(Cliente cliente);
+    Task<List<ClienteDto>> Listar();
+    Task<ClienteDto?> Buscar(int id);
+    Task<ClienteDto> Criar(CriarClienteDto dto);
+    Task Atualizar(int id, AtualizarClienteDto dto);
     Task Deletar(int id);
 }
